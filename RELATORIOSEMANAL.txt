@@ -36,3 +36,4 @@ Período: [2025-out-28] - [2025-nov-07]
 4.Dificuldades encontradas
 - Algumas incoerências lógicas, que foram posteriormente corrigidas;
 -------------------------------------
+[2025-NOV-13]: Horário atendimento.
