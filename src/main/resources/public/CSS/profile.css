@@ -1,0 +1,143 @@
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    display: flex;
+    background-color: #f5f6fa;
+    color: #2c3e50;
+}
+
+nav {
+    width: 230px;
+    background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+nav h2 {
+    text-align: center;
+    padding: 25px 0;
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.3s, padding-left 0.3s;
+    font-weight: 500;
+}
+
+nav a:hover {
+    background-color: #34495e;
+    padding-left: 35px;
+}
+
+.logout {
+    margin-top: auto;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logout a {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+.logout a:hover {
+    text-decoration: underline;
+}
+
+main {
+    padding: 40px;
+    font-family: 'Inter', sans-serif;
+    background-color: #f5f5f5;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.form-container {
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    max-width: 500px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.btn-save {
+    background-color: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.3s;
+}
+
+.btn-save:hover {
+    background-color: #2563eb;
+}
+
+.feedback {
+    margin-top: 15px;
+    font-weight: 600;
+    color: #16a34a;
+}
+
+.feedback.error {
+    color: #dc2626;
+}
+
+.form-group small {
+    color: #888;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: block;
+}

@@ -1,0 +1,133 @@
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    display: flex;
+    background-color: #f5f6fa;
+    color: #2c3e50;
+}
+
+nav {
+    width: 230px;
+    background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+nav h2 {
+    text-align: center;
+    padding: 25px 0;
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.3s, padding-left 0.3s;
+    font-weight: 500;
+}
+
+nav a:hover {
+    background-color: #34495e;
+    padding-left: 35px;
+}
+
+.logout {
+    margin-top: auto;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logout a {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+.logout a:hover {
+    text-decoration: underline;
+}
+
+main {
+    flex: 1;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.card {
+    flex: 1;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.card-green { border-left: 6px solid #2ecc71; }
+.card-blue { border-left: 6px solid #3498db; }
+.card-red { border-left: 6px solid #e74c3c; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #3498db;
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+td {
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.95rem;
+}
+
+tr:hover td {
+    background-color: #f8f9fa;
+}

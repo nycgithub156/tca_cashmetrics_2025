@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contas - CashMetrics</title>
+    <link rel="stylesheet" href="/CSS/accounts.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <nav>
+        <h2><i class="fa-solid fa-chart-line"></i> CashMetrics</h2>
+        <a href="/dashboard"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="/accounts"><i class="fa-solid fa-wallet"></i> Accounts</a>
+        <a href="#"><i class="fa-solid fa-tags"></i> Categories</a>
+        <a href="#"><i class="fa-solid fa-arrows-rotate"></i> Transactions</a>
+        <a href="#"><i class="fa-solid fa-file-lines"></i> Reports</a>
+        <a href="/profile"><i class="fa-solid fa-circle-user"></i> Profile</a>
+
+        <div class="logout">
+            <a href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Exit</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>My Accounts</h1>
+
+        <div class="account-container">
+            <div class="account-list">
+                <#list accounts as account>
+                    <div class="account-card <#if account.default>default</#if>">
+                        <#if !account.default>
+                            <form action="/accounts/${account.id}/select" method="post" style="display:flex; justify-content:space-between; width:100%;">
+                                <button type="submit" style="all:unset; cursor:pointer; width:100%;">
+                                    <span class="account-name">${account.name}</span>
+                                    <span class="account-balance">R$ ${account.currentBalance?string["0.00"]}</span>
+                                </button>
+                            </form>
+                            <form action="/accounts/${account.id}/delete" method="post" style="margin-left: 10px;">
+                                <button type="submit">Excluir</button>
+                            </form>
+                            <#else>
+                                <span class="account-name">${account.name}</span>
+                                <span class="account-balance">R$ ${account.currentBalance?string["0.00"]}</span>
+                        </#if>
+                    </div>
+                </#list>
+            </div>
+
+            <h2>Create New Account</h2>
+            <form action="/accounts" method="post">
+                <input type="text" name="name" placeholder="Nome da conta" required>
+                <input type="number" step="0.01" name="current_balance" placeholder="Saldo inicial" required>
+                <button type="submit">Criar Conta</button>
+            </form>
+        </div>
+    </main>
+</body>
+
+</html>

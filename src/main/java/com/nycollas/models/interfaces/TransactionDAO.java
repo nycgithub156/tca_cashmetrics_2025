@@ -1,0 +1,10 @@
+package com.nycollas.models.interfaces;
+
+import java.util.List;
+
+import com.nycollas.models.Transaction;
+
+public interface TransactionDAO {
+    float sumByType(int userId, int accountId, String type);
+    List<Transaction> findLastTransactionsByUserAndAccount(int userId, int accountId, int limit); 
+}

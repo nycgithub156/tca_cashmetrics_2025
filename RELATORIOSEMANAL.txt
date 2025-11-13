@@ -1,0 +1,38 @@
+=====================
+RELATÓRIO SEMANAL
+=====================
+-------------------------------------
+Período: [2025-out-21] - [2025-out-28]
+
+1.Atividades realizadas
+- Criação das telas de login e sign up;
+- Implementação do processo de cadastro;
+- Implementação do processo de login;
+- Criação do Dashboard inicial do sistema;
+
+2.Avanços e resultados
+- Integração bem sucedida com o banco de dados;
+
+3.Pendências
+- Criar outras telas do sistema;
+
+4.Dificuldades encontradas
+- Até então poucas dificuldades, as que houveram estavam relacionadas com as informações recebidas pelo freemarker para serem lidas;
+-------------------------------------
+Período: [2025-out-28] - [2025-nov-07]
+
+1.Atividades realizadas
+- Criação da tela de contas
+- Implementação da lógica de listagem de contas
+- Implementação do processo de criação de contas
+- Implementação do processo de exclusão de contas
+
+2.Avanços e resultados
+- Implementação bem sucedida de navegação entre diferentes contas
+
+3.Pendências
+- Criar outras telas do sistema, dessa vez, muito provavelmente, a de transações;
+
+4.Dificuldades encontradas
+- Algumas incoerências lógicas, que foram posteriormente corrigidas;
+-------------------------------------
