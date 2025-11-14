@@ -3,11 +3,9 @@ package com.nycollas.controllers;
 import io.javalin.http.Handler;
 
 import com.nycollas.models.Account;
-import com.nycollas.DAOs.AccountDAOImpl;
 import com.nycollas.models.User;
-import com.nycollas.DAOs.UserDAOImpl;
-import com.nycollas.models.interfaces.AccountDAO;
-import com.nycollas.models.interfaces.UserDAO;
+import com.nycollas.DAOs.*;
+import com.nycollas.models.interfaces.*;
 
 public class LoginController {
     private UserDAO userDAO = new UserDAOImpl();

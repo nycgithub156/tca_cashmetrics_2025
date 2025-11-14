@@ -1,5 +1,5 @@
 package com.nycollas.controllers;
 
-public class RelatoryController {
+public class ReportsController {
     
 }

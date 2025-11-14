@@ -38,4 +38,8 @@ public class ProfileController {
 
         ctx.redirect("/dashboard");
     };
+
+    public Handler formCategory = ctx -> {
+        
+    };
 }

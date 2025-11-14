@@ -37,3 +37,10 @@ Período: [2025-out-28] - [2025-nov-07]
 - Algumas incoerências lógicas, que foram posteriormente corrigidas;
 -------------------------------------
 [2025-NOV-13]: Horário atendimento.
+-------------------------------------
+Período: [2025-nov-07] - [2025-nov-13]
+
+1.Atividades realizadas
+2.Avanços e resultados
+3.Pendências
+4.Dificuldades encontradas

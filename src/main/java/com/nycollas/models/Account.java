@@ -15,6 +15,13 @@ public class Account {
         this.userId = userId;
     }
 
+    public Account(int id, String name, float currentBalance, int userId) {
+        this.id = id;
+        this.name = name;
+        this.currentBalance = currentBalance;
+        this.userId = userId;
+    }
+
     public Account(String name, float currentBalance, boolean isDefault, int userId){
         this.name = name;
         this.currentBalance = currentBalance;

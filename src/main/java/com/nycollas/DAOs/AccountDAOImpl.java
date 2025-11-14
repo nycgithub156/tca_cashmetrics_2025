@@ -55,12 +55,12 @@ public class AccountDAOImpl implements AccountDAO {
             ResultSet rs = pstm.executeQuery();
 
             if (rs.next()) {
-                account = new Account();
-                account.setId(rs.getInt("id_account_pk"));
-                account.setName(rs.getString("name"));
-                account.setCurrentBalance(rs.getFloat("current_balance"));
-                account.setDefault(rs.getBoolean("is_default"));
-                account.setUserId(rs.getInt("id_user_fk"));
+                account = new Account(
+                        rs.getInt("id_account_pk"),
+                        rs.getString("name"),
+                        rs.getFloat("current_balance"),
+                        rs.getBoolean("is_default"),
+                        rs.getInt("id_user_fk"));
             }
 
             rs.close();
@@ -84,12 +84,11 @@ public class AccountDAOImpl implements AccountDAO {
             ResultSet rs = pstm.executeQuery();
 
             if (rs.next()) {
-                Account account = new Account();
-                account.setId(rs.getInt("id_account_pk"));
-                account.setName(rs.getString("name"));
-                account.setCurrentBalance(rs.getFloat("current_balance"));
-                account.setUserId(rs.getInt("id_user_fk"));
-                return account;
+                return new Account(
+                        rs.getInt("id_account_pk"),
+                        rs.getString("name"),
+                        rs.getFloat("current_balance"),
+                        rs.getInt("id_user_fk"));
             }
         } catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -107,12 +106,13 @@ public class AccountDAOImpl implements AccountDAO {
             ResultSet rs = pstm.executeQuery();
 
             while (rs.next()) {
-                Account acc = new Account();
-                acc.setId(rs.getInt("id_account_pk"));
-                acc.setName(rs.getString("name"));
-                acc.setCurrentBalance(rs.getFloat("current_balance"));
-                acc.setDefault(rs.getBoolean("is_default"));
-                acc.setUserId(rs.getInt("id_user_fk"));
+                Account acc = new Account(
+                        rs.getInt("id_account_pk"),
+                        rs.getString("name"),
+                        rs.getFloat("current_balance"),
+                        rs.getBoolean("is_default"),
+                        rs.getInt("id_user_fk"));
+
                 accounts.add(acc);
             }
         } catch (SQLException e) {

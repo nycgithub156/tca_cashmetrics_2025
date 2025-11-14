@@ -9,6 +9,14 @@ public class Category {
     private TransactionType type;
     private int accountId;
 
+    public Category(int id, String name, boolean isDefault, TransactionType type, int accountId) {
+        this.id = id;
+        this.name = name;
+        this.isDefault = isDefault;
+        this.type = type;
+        this.accountId = accountId;
+    }
+
     public int getId() {
         return id;
     }

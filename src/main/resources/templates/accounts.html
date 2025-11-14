@@ -15,7 +15,6 @@
         <h2><i class="fa-solid fa-chart-line"></i> CashMetrics</h2>
         <a href="/dashboard"><i class="fa-solid fa-house"></i> Dashboard</a>
         <a href="/accounts"><i class="fa-solid fa-wallet"></i> Accounts</a>
-        <a href="#"><i class="fa-solid fa-tags"></i> Categories</a>
         <a href="#"><i class="fa-solid fa-arrows-rotate"></i> Transactions</a>
         <a href="#"><i class="fa-solid fa-file-lines"></i> Reports</a>
         <a href="/profile"><i class="fa-solid fa-circle-user"></i> Profile</a>
@@ -40,7 +39,7 @@
                                 </button>
                             </form>
                             <form action="/accounts/${account.id}/delete" method="post" style="margin-left: 10px;">
-                                <button type="submit">Excluir</button>
+                                <button type="submit">Exclude</button>
                             </form>
                             <#else>
                                 <span class="account-name">${account.name}</span>
@@ -52,9 +51,9 @@
 
             <h2>Create New Account</h2>
             <form action="/accounts" method="post">
-                <input type="text" name="name" placeholder="Nome da conta" required>
-                <input type="number" step="0.01" name="current_balance" placeholder="Saldo inicial" required>
-                <button type="submit">Criar Conta</button>
+                <input type="text" name="name" placeholder="Account's name" required>
+                <input type="number" step="0.01" name="current_balance" placeholder="Start balance" required>
+                <button type="submit">Add account</button>
             </form>
         </div>
     </main>
