@@ -11,8 +11,21 @@ public class Transaction {
     private String categoryName;
     private String type;
 
+    private int categoryId;
+
     private int accountId;
     private int userId;
+
+    public Transaction() {}
+
+    public Transaction(String description, LocalDate date, float value, int categoryId, int accountId, int userId) {
+        this.description = description;
+        this.date = date;
+        this.value = value;
+        this.categoryId = categoryId;
+        this.accountId = accountId;
+        this.userId = userId;
+    }
 
     public int getId() {
         return id;
@@ -76,5 +89,13 @@ public class Transaction {
 
     public void setUserId(int userId) {
         this.userId = userId;
+    }
+
+    public int getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(int categoryId) {
+        this.categoryId = categoryId;
     }
 }

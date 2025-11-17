@@ -44,3 +44,16 @@ Período: [2025-nov-07] - [2025-nov-13]
 2.Avanços e resultados
 3.Pendências
 4.Dificuldades encontradas
+-------------------------------------
+Período: [2025-nov-13] - [2025-nov-21]
+
+1.Atividades realizadas
+- Implementação do processo de registro de transações
+
+2.Avanços e resultados
+- Uma das principais funcionalidades do sistema foi acrescida
+
+3.Pendências
+- Reports
+4.Dificuldades encontradas
+- Nenhuma durante esse período

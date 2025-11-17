@@ -186,3 +186,48 @@ CREATE TABLE TCA_cashmetrics_Budgets (
     FOREIGN KEY (id_category_fk) REFERENCES TCA_cashmetrics_Categories(id_category_pk),
     FOREIGN KEY (id_user_fk) REFERENCES TCA_cashmetrics_Users(id_user_pk)
 );
+
+--deletters
+
+DELETE FROM TCA_cashmetrics_Categories
+WHERE is_deleted = 1;
+
+DELETE FROM TCA_cashmetrics_Transactions
+WHERE is_deleted = 1;
+
+DELETE FROM TCA_cashmetrics_Accounts
+WHERE is_deleted = 1;
+
+DELIMITER $$
+
+CREATE PROCEDURE get_category_distribution(
+    IN p_user_id INT,
+    IN p_account_id INT
+)
+BEGIN
+    SELECT 
+        c.name AS category,
+        SUM(t.value) AS total_categoria,
+        (SUM(t.value) / (
+            SELECT COALESCE(SUM(tt.value), 0)
+            FROM TCA_cashmetrics_Transactions tt
+            JOIN TCA_cashmetrics_Categories cc 
+              ON tt.id_category_fk = cc.id_category_pk
+            WHERE tt.id_user_fk = p_user_id
+              AND tt.id_account_fk = p_account_id
+              AND cc.type = 'expense'
+              AND tt.is_deleted = 0
+              AND cc.is_deleted = 0
+        )) * 100 AS percentual
+    FROM TCA_cashmetrics_Transactions t
+    JOIN TCA_cashmetrics_Categories c 
+      ON t.id_category_fk = c.id_category_pk
+    WHERE t.id_user_fk = p_user_id
+      AND t.id_account_fk = p_account_id
+      AND c.type = 'expense'
+      AND t.is_deleted = 0
+      AND c.is_deleted = 0
+    GROUP BY c.name;
+END $$
+
+DELIMITER ;

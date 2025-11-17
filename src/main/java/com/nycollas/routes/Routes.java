@@ -10,6 +10,7 @@ public class Routes {
     private DashboardController dashboardController;
     private AccountsController accountsController;
     private ProfileController profileController;
+    private TransactionsController transactionsController;
 
     public Routes() {
         this.loginController = new LoginController();
@@ -17,6 +18,7 @@ public class Routes {
         this.dashboardController = new DashboardController();
         this.accountsController = new AccountsController();
         this.profileController = new ProfileController();
+        this.transactionsController = new TransactionsController();
     }
 
     public void registerRoutes(Javalin app) {
@@ -36,5 +38,8 @@ public class Routes {
 
         app.get("/profile", profileController.get);
         app.post("/profile/update", profileController.updateProfile);
+
+        app.get("/transactions", transactionsController.get);
+        app.post("/transactions/new", transactionsController.transactionForm);
     }
 }
