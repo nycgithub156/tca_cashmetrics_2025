@@ -41,5 +41,6 @@ public class Routes {
 
         app.get("/transactions", transactionsController.get);
         app.post("/transactions/new", transactionsController.transactionForm);
+        app.post("/transactions/list", transactionsController.transactionsList);
     }
 }

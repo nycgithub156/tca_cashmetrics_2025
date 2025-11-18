@@ -111,3 +111,91 @@ main {
 .transaction-form button:hover {
     background: #2980b9;
 }
+
+main h1 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.filter-form label {
+    font-weight: 600;
+    color: #34495e;
+}
+
+.filter-form select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.btn-apply {
+    padding: 10px 20px;
+    border: none;
+    background: #3498db;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.btn-apply:hover {
+    background: #2d89c8;
+}
+
+.transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.transactions-table thead {
+    background: #f0f3f5;
+}
+
+.transactions-table th {
+    text-align: left;
+    padding: 14px;
+    font-weight: 600;
+    color: #34495e;
+    font-size: 15px;
+}
+
+.transactions-table td {
+    padding: 14px;
+    border-bottom: 1px solid #ecf0f1;
+    font-size: 15px;
+}
+
+.transactions-table tr:last-child td {
+    border-bottom: none;
+}
+
+td.income {
+    font-weight: 700;
+    color: #27ae60;
+}
+
+td.expense {
+    font-weight: 700;
+    color: #e74c3c;
+}
+
+.no-transactions {
+    text-align: center;
+    padding: 20px;
+    color: #7f8c8d;
+    font-style: italic;
+}

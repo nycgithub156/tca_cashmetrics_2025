@@ -49,6 +49,56 @@
 
             <button type="submit">Save transaction</button>
         </form>
+
+        <h1>Transactions</h1>
+
+        <form action="/transactions/list" method="post" class="filter-form">
+            <label for="months">Filter by period:</label>
+
+            <select id="months" name="months">
+                <option value="1" <#if months==1>selected</#if>>Last 1 month</option>
+                <option value="3" <#if months==3>selected</#if>>Last 3 months</option>
+                <option value="6" <#if months==6>selected</#if>>Last 6 months</option>
+                <option value="12" <#if months==12>selected</#if>>Last 12 months</option>
+                <option value="0" <#if months==0>selected</#if>>All transactions</option>
+            </select>
+
+            <button type="submit" class="btn-apply">Apply</button>
+        </form>
+
+        <table class="transactions-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <#if transactions?has_content>
+                    <#list transactions as t>
+                        <tr>
+                            <td>${t.description}</td>
+                            <td>${t.categoryName}</td>
+                            <td>${t.date}</td>
+                            <td>
+                                <#if t.type == "income">
+                                    <span style="color: green;">+R$ ${t.value}</span>
+                                <#else>
+                                    <span style="color: red;">-R$ ${t.value}</span>
+                                </#if>
+                            </td>
+                        </tr>
+                    </#list>
+                <#else>
+                    <tr>
+                        <td colspan="4">Nenhuma transação registrada.</td>
+                    </tr>
+                </#if>
+            </tbody>
+        </table>
     </main>
 </body>
 

@@ -155,7 +155,7 @@ public class TransactionDAOImpl implements TransactionDAO {
                 t.setDate(rs.getDate("date").toLocalDate());
                 t.setValue(rs.getFloat("value"));
                 t.setCategoryName(rs.getString("category_name"));
-                t.setType(rs.getString("type"));
+                t.setType(rs.getString("category_type"));
                 transactions.add(t);
             }
 
