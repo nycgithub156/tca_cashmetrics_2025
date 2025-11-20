@@ -159,7 +159,6 @@ CREATE TABLE TCA_cashmetrics_Goals (
     due_date DATE NULL, 
     status ENUM('active', 'completed', 'paused') DEFAULT 'active',
     created_at DATE NOT NULL DEFAULT (CURRENT_DATE),
-    updated_at DATE NOT NULL DEFAULT (CURRENT_DATE),
     id_account_fk INT NOT NULL,
     id_user_fk INT NOT NULL,
     is_deleted TINYINT(1) NOT NULL DEFAULT 0,
@@ -172,7 +171,7 @@ CREATE TABLE TCA_cashmetrics_Budgets (
     description VARCHAR(100) NOT NULL,
     limit_value FLOAT NOT NULL, 
     spent_value FLOAT NOT NULL DEFAULT 0, 
-    period ENUM('daily', 'weekly', 'monthly', 'yearly') DEFAULT 'monthly',
+    period ENUM('daily', 'weekly', 'monthly', 'yearly'),
     status ENUM('active', 'expired', 'exceeded') DEFAULT 'active', 
     start_date DATE NOT NULL,
     end_date DATE NULL,
@@ -180,7 +179,6 @@ CREATE TABLE TCA_cashmetrics_Budgets (
     id_category_fk INT NOT NULL,
     id_user_fk INT NOT NULL,
     created_at DATE NOT NULL DEFAULT (CURRENT_DATE),
-    updated_at DATE NOT NULL DEFAULT (CURRENT_DATE),
     is_deleted TINYINT(1) NOT NULL DEFAULT 0,
     FOREIGN KEY (id_account_fk) REFERENCES TCA_cashmetrics_Accounts(id_account_pk),
     FOREIGN KEY (id_category_fk) REFERENCES TCA_cashmetrics_Categories(id_category_pk),
@@ -228,6 +226,49 @@ BEGIN
       AND t.is_deleted = 0
       AND c.is_deleted = 0
     GROUP BY c.name;
+END $$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE PROCEDURE GetExpenseDistributionPercentage(
+    IN p_user_id INT,
+    IN p_account_id INT,
+    IN p_months INT
+)
+BEGIN
+    WITH total_expense AS (
+        SELECT SUM(t.value) AS total
+        FROM TCA_cashmetrics_Transactions t
+        JOIN TCA_cashmetrics_Categories c 
+            ON t.id_category_fk = c.id_category_pk
+        WHERE 
+            t.id_user_fk = p_user_id
+            AND t.id_account_fk = p_account_id
+            AND t.is_deleted = 0
+            AND c.is_deleted = 0
+            AND c.type = 'expense'
+            AND t.date >= DATE_SUB(CURDATE(), INTERVAL p_months MONTH)
+    )
+
+    SELECT
+        c.name AS category_name,
+        SUM(t.value) AS total_spent,
+        ROUND((SUM(t.value) / te.total) * 100, 2) AS percentage
+    FROM TCA_cashmetrics_Transactions t
+    JOIN TCA_cashmetrics_Categories c 
+        ON t.id_category_fk = c.id_category_pk
+    JOIN total_expense te
+    WHERE 
+        t.id_user_fk = p_user_id
+        AND t.id_account_fk = p_account_id
+        AND t.is_deleted = 0
+        AND c.is_deleted = 0
+        AND c.type = 'expense'
+        AND t.date >= DATE_SUB(CURDATE(), INTERVAL p_months MONTH)
+    GROUP BY c.id_category_pk, c.name, te.total
+    ORDER BY percentage DESC;
 END $$
 
 DELIMITER ;

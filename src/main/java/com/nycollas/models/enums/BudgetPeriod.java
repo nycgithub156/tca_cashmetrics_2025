@@ -1,5 +1,8 @@
 package com.nycollas.models.enums;
 
-public class BudgetPeriod {
-    
+public enum BudgetPeriod {
+    DAILY,
+    WEEKLY,
+    MONTHLY,
+    YEARLY;
 }

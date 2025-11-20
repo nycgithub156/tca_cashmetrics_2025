@@ -217,6 +217,7 @@ main {
     border-radius: 6px;
     cursor: pointer;
 }
+
 .delete-btn:hover {
     background: #c0392b;
 }

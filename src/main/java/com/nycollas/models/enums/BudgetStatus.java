@@ -1,5 +1,7 @@
 package com.nycollas.models.enums;
 
-public class BudgetStatus {
-    
+public enum BudgetStatus {
+    ACTIVE,
+    EXPIRED,
+    EXCEEDED;
 }

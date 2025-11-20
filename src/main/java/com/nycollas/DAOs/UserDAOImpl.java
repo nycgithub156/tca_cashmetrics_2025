@@ -19,9 +19,9 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public void createUser(User user) {
-        try {
-            String sql = "INSERT INTO TCA_cashmetrics_Users (name, email, password) VALUES (?, ?, ?)";
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        String sql = "INSERT INTO TCA_cashmetrics_Users (name, email, password) VALUES (?, ?, ?)";
+        
+        try(PreparedStatement pstm = connection.prepareStatement(sql);) {
 
             pstm.setString(1, user.getName());
             pstm.setString(2, user.getEmail());

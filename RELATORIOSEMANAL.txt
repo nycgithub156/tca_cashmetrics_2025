@@ -49,6 +49,10 @@ Período: [2025-nov-13] - [2025-nov-21]
 
 1.Atividades realizadas
 - Implementação do processo de registro de transações
+- Implementação do processo de filtargem de transações
+- Criada uma nova DAO para a tabela de Metas(Goals)
+- Criada uma nova DAO para a tabela de Orçamentos(Budgets)
+
 
 2.Avanços e resultados
 - Uma das principais funcionalidades do sistema foi acrescida
