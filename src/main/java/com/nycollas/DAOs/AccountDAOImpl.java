@@ -21,9 +21,9 @@ public class AccountDAOImpl implements AccountDAO {
 
     @Override
     public void createAccount(Account account) {
-        try {
-            String sql = "INSERT INTO TCA_cashmetrics_Accounts (name, current_balance, is_default, id_user_fk) VALUES (?, ?, ?, ?)";
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        String sql = "INSERT INTO TCA_cashmetrics_Accounts (name, current_balance, is_default, id_user_fk) VALUES (?, ?, ?, ?)";
+        
+        try (PreparedStatement pstm = connection.prepareStatement(sql)){
 
             pstm.setString(1, account.getName());
             pstm.setFloat(2, account.getCurrentBalance());
@@ -41,8 +41,7 @@ public class AccountDAOImpl implements AccountDAO {
     @Override
     public Account findDefaultAccountByUser(int userId) {
         Account account = null;
-        try {
-            String sql = """
+        String sql = """
                         SELECT *
                         FROM TCA_cashmetrics_Accounts
                         WHERE id_user_fk = ?
@@ -50,7 +49,8 @@ public class AccountDAOImpl implements AccountDAO {
                           AND is_deleted = 0
                         LIMIT 1
                     """;
-            PreparedStatement pstm = connection.prepareStatement(sql);
+
+        try (PreparedStatement pstm = connection.prepareStatement(sql)){
             pstm.setInt(1, userId);
             ResultSet rs = pstm.executeQuery();
 
@@ -73,13 +73,13 @@ public class AccountDAOImpl implements AccountDAO {
 
     @Override
     public Account findAccountById(int accountId) {
-        try {
-            String sql = """
+        String sql = """
                         SELECT * FROM TCA_cashmetrics_Accounts
                         WHERE id_account_pk = ?
                           AND is_deleted = 0
                     """;
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        
+        try (PreparedStatement pstm = connection.prepareStatement(sql)){
             pstm.setInt(1, accountId);
             ResultSet rs = pstm.executeQuery();
 

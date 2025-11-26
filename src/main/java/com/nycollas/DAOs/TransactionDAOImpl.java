@@ -5,8 +5,11 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import java.sql.CallableStatement;
 import com.nycollas.database.ConnectionFactory;
 import com.nycollas.models.Transaction;
 import com.nycollas.models.interfaces.TransactionDAO;
@@ -21,18 +24,18 @@ public class TransactionDAOImpl implements TransactionDAO {
     @Override
     public float sumByType(int userId, int accountId, String type) {
         float total = 0;
-        try {
-            String sql = """
-                        SELECT COALESCE(SUM(t.value), 0) AS total
-                        FROM TCA_cashmetrics_Transactions t
-                        JOIN TCA_cashmetrics_Categories c ON t.id_category_fk = c.id_category_pk
-                        WHERE t.id_user_fk = ?
-                          AND t.id_account_fk = ?
-                          AND c.type = ?
-                          AND t.is_deleted = 0
-                          AND c.is_deleted = 0
-                    """;
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        String sql = """
+                    SELECT COALESCE(SUM(t.value), 0) AS total
+                    FROM TCA_cashmetrics_Transactions t
+                    JOIN TCA_cashmetrics_Categories c ON t.id_category_fk = c.id_category_pk
+                    WHERE t.id_user_fk = ?
+                      AND t.id_account_fk = ?
+                      AND c.type = ?
+                      AND t.is_deleted = 0
+                      AND c.is_deleted = 0
+                """;
+
+        try (PreparedStatement pstm = connection.prepareStatement(sql)) {
             pstm.setInt(1, userId);
             pstm.setInt(2, accountId);
             pstm.setString(3, type);
@@ -46,32 +49,32 @@ public class TransactionDAOImpl implements TransactionDAO {
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
+
         return total;
     }
 
     @Override
     public List<Transaction> findLastTransactionsByUserAndAccount(int userId, int accountId, int limit) {
         List<Transaction> transactions = new ArrayList<>();
+        String sql = """
+                    SELECT
+                        t.id_transaction_pk,
+                        t.description,
+                        t.date,
+                        t.value,
+                        c.name AS category_name,
+                        c.type
+                    FROM TCA_cashmetrics_Transactions t
+                    JOIN TCA_cashmetrics_Categories c ON t.id_category_fk = c.id_category_pk
+                    WHERE t.id_user_fk = ?
+                      AND t.id_account_fk = ?
+                      AND t.is_deleted = 0
+                      AND c.is_deleted = 0
+                    ORDER BY t.date DESC
+                    LIMIT ?
+                """;
 
-        try {
-            String sql = """
-                        SELECT
-                            t.id_transaction_pk,
-                            t.description,
-                            t.date,
-                            t.value,
-                            c.name AS category_name,
-                            c.type
-                        FROM TCA_cashmetrics_Transactions t
-                        JOIN TCA_cashmetrics_Categories c ON t.id_category_fk = c.id_category_pk
-                        WHERE t.id_user_fk = ?
-                          AND t.id_account_fk = ?
-                          AND t.is_deleted = 0
-                          AND c.is_deleted = 0
-                        ORDER BY t.date DESC
-                        LIMIT ?
-                    """;
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        try (PreparedStatement pstm = connection.prepareStatement(sql)) {
             pstm.setInt(1, userId);
             pstm.setInt(2, accountId);
             pstm.setInt(3, limit);
@@ -99,9 +102,9 @@ public class TransactionDAOImpl implements TransactionDAO {
 
     @Override
     public void registerTransaction(Transaction transaction) {
-        try {
-            String sql = "INSERT INTO TCA_cashmetrics_Transactions (description, date, value, id_category_fk, id_account_fk, id_user_fk) VALUES (?, ?, ?, ?, ?, ?)";
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        String sql = "INSERT INTO TCA_cashmetrics_Transactions (description, date, value, id_category_fk, id_account_fk, id_user_fk) VALUES (?, ?, ?, ?, ?, ?)";
+
+        try (PreparedStatement pstm = connection.prepareStatement(sql)) {
 
             pstm.setString(1, transaction.getDescription());
             pstm.setDate(2, java.sql.Date.valueOf(transaction.getDate()));
@@ -121,28 +124,27 @@ public class TransactionDAOImpl implements TransactionDAO {
     @Override
     public List<Transaction> findTransactionsFromTheLastNMonths(int userId, int accountId, int N) {
         List<Transaction> transactions = new ArrayList<>();
+        String sql = """
+                    SELECT
+                    t.id_transaction_pk,
+                    t.description,
+                    t.date,
+                    t.value,
+                    c.name AS category_name,
+                    c.type AS category_type
+                FROM TCA_cashmetrics_Transactions t
+                JOIN TCA_cashmetrics_Categories c
+                    ON t.id_category_fk = c.id_category_pk
+                WHERE
+                    t.id_user_fk = ?
+                    AND t.id_account_fk = ?
+                    AND t.is_deleted = 0
+                    AND c.is_deleted = 0
+                    AND t.date >= DATE_SUB(CURDATE(), INTERVAL ? MONTH)
+                ORDER BY t.date DESC;
+                """;
 
-        try {
-            String sql = """
-                        SELECT
-                        t.id_transaction_pk,
-                        t.description,
-                        t.date,
-                        t.value,
-                        c.name AS category_name,
-                        c.type AS category_type
-                    FROM TCA_cashmetrics_Transactions t
-                    JOIN TCA_cashmetrics_Categories c
-                        ON t.id_category_fk = c.id_category_pk
-                    WHERE
-                        t.id_user_fk = ?
-                        AND t.id_account_fk = ?
-                        AND t.is_deleted = 0
-                        AND c.is_deleted = 0
-                        AND t.date >= DATE_SUB(CURDATE(), INTERVAL ? MONTH)
-                    ORDER BY t.date DESC;
-                    """;
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        try (PreparedStatement pstm = connection.prepareStatement(sql)) {
             pstm.setInt(1, userId);
             pstm.setInt(2, accountId);
             pstm.setInt(3, N);
@@ -166,5 +168,32 @@ public class TransactionDAOImpl implements TransactionDAO {
         }
 
         return transactions;
+    }
+
+    @Override
+    public List<Map<String, Object>> getDistribution(int userId, int accountId, int months) {
+        List<Map<String, Object>> list = new ArrayList<>();
+        String sql = "CALL get_expense_distribution_percentage(?,?,?)";
+
+        try (CallableStatement stmt = connection.prepareCall(sql)) {
+            stmt.setInt(1, userId);
+            stmt.setInt(2, accountId);
+            stmt.setInt(3, months);
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                Map<String, Object> m = new HashMap<>();
+                m.put("category", rs.getString("category_name"));
+                m.put("total_spent", rs.getBigDecimal("total_spent"));
+                m.put("percentage", rs.getBigDecimal("percentage"));
+                list.add(m);
+            }
+
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+        return list;
     }
 }

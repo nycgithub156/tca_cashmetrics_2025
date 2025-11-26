@@ -52,6 +52,7 @@ Período: [2025-nov-13] - [2025-nov-21]
 - Implementação do processo de filtargem de transações
 - Criada uma nova DAO para a tabela de Metas(Goals)
 - Criada uma nova DAO para a tabela de Orçamentos(Budgets)
+- Formulário de criação de metas
 
 
 2.Avanços e resultados
@@ -59,5 +60,24 @@ Período: [2025-nov-13] - [2025-nov-21]
 
 3.Pendências
 - Reports
+
 4.Dificuldades encontradas
-- Nenhuma durante esse período
+- Nenhuma durante esse período, ao menos não relacionadas ao programa em si
+-------------------------------------
+Período: [2025-nov-25] - [2025-nov-26]
+
+1.Atividades realizadas
+- Tentativa de implementar último requisito funcional falha
+
+2.Avanços e resultados
+- Grande proximidade para a conclusão do projeto(ao menos atingir aquilo que foi previsto inicialmente)
+
+3.Pendências
+- Listagens e processos envolvendo metas e orçamentos
+
+4.Dificuldades encontradas
+- Problemas com o funcionamento de um método específico de distribuição de gastos
+-------------------------------------
+[2025-nov-26: 19:03]
+Se foi concluído o projeto inicialmente pensado
+-------------------------------------

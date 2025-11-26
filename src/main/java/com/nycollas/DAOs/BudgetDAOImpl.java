@@ -17,9 +17,9 @@ public class BudgetDAOImpl implements BudgetDAO {
 
     @Override
     public void createBudget(Budget budget) {
-        try {
-            String sql = "INSERT INTO TCA_cashmetrics_Budgets (description, limit_value, period, start_date, end_date, id_account_fk, id_category_fk, id_user_fk) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        String sql = "INSERT INTO TCA_cashmetrics_Budgets (description, limit_value, period, start_date, end_date, id_account_fk, id_category_fk, id_user_fk) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        
+        try (PreparedStatement pstm = connection.prepareStatement(sql)){
 
             pstm.setString(1, budget.getDescription());
             pstm.setFloat(2, budget.getLimitValue());

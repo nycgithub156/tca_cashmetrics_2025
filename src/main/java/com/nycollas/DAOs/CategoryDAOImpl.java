@@ -22,9 +22,9 @@ public class CategoryDAOImpl implements CategoryDAO {
 
     @Override
     public void createCategory(Category category) {
-        try {
-            String sql = "INSERT INTO TCA_cashmetrics_Categories (name, is_default, type, id_account_fk) VALUES (?, ?, ?, ?)";
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        String sql = "INSERT INTO TCA_cashmetrics_Categories (name, is_default, type, id_account_fk) VALUES (?, ?, ?, ?)";
+        
+        try (PreparedStatement pstm = connection.prepareStatement(sql)){
             pstm.setString(1, category.getName());
             pstm.setBoolean(2, category.isDefault());
             pstm.setString(3, category.getType().name().toLowerCase());
@@ -41,15 +41,14 @@ public class CategoryDAOImpl implements CategoryDAO {
     @Override
     public List<Category> findCategoriesByAccountId(int accountId) {
         List<Category> categories = new ArrayList<>();
-
-        try {
-            String sql = """
+        String sql = """
                     SELECT *
                     FROM TCA_cashmetrics_Categories
                     WHERE (is_default = 1 OR id_account_fk = ?)
                     AND is_deleted = 0;
                     """;
-            PreparedStatement pstm = connection.prepareStatement(sql);
+
+        try (PreparedStatement pstm = connection.prepareStatement(sql)){
             pstm.setInt(1, accountId);
 
             ResultSet rs = pstm.executeQuery();

@@ -232,7 +232,7 @@ DELIMITER ;
 
 DELIMITER $$
 
-CREATE PROCEDURE GetExpenseDistributionPercentage(
+CREATE PROCEDURE get_expense_distribution_percentage(
     IN p_user_id INT,
     IN p_account_id INT,
     IN p_months INT
@@ -272,3 +272,61 @@ BEGIN
 END $$
 
 DELIMITER ;
+
+INSERT INTO TCA_cashmetrics_Users (name, email, password) VALUES (?, ?, ?)
+
+SELECT COUNT(*) FROM TCA_cashmetrics_Users WHERE email = ?
+
+SELECT id_user_pk, name, email, password FROM TCA_cashmetrics_Users WHERE email = ?
+
+SELECT * FROM TCA_cashmetrics_Users WHERE id_user_pk = ?
+
+UPDATE TCA_cashmetrics_Users SET name = ?, email = ?, password = ? WHERE id_user_pk = ?
+
+SELECT COALESCE(SUM(t.value), 0) AS total
+FROM TCA_cashmetrics_Transactions t
+JOIN TCA_cashmetrics_Categories c ON t.id_category_fk = c.id_category_pk
+WHERE t.id_user_fk = ?
+    AND t.id_account_fk = ?
+    AND c.type = ?
+    AND t.is_deleted = 0
+    AND c.is_deleted = 0
+
+                    SELECT
+                        t.id_transaction_pk,
+                        t.description,
+                        t.date,
+                        t.value,
+                        c.name AS category_name,
+                        c.type
+                    FROM TCA_cashmetrics_Transactions t
+                    JOIN TCA_cashmetrics_Categories c ON t.id_category_fk = c.id_category_pk
+                    WHERE t.id_user_fk = ?
+                      AND t.id_account_fk = ?
+                      AND t.is_deleted = 0
+                      AND c.is_deleted = 0
+                    ORDER BY t.date DESC
+                    LIMIT ?
+
+INSERT INTO TCA_cashmetrics_Transactions (description, date, value, id_category_fk, id_account_fk, id_user_fk) VALUES (?, ?, ?, ?, ?, ?)
+
+                SELECT
+                    t.id_transaction_pk,
+                    t.description,
+                    t.date,
+                    t.value,
+                    c.name AS category_name,
+                    c.type AS category_type
+                FROM TCA_cashmetrics_Transactions t
+                JOIN TCA_cashmetrics_Categories c
+                    ON t.id_category_fk = c.id_category_pk
+                WHERE
+                    t.id_user_fk = ?
+                    AND t.id_account_fk = ?
+                    AND t.is_deleted = 0
+                    AND c.is_deleted = 0
+                    AND t.date >= DATE_SUB(CURDATE(), INTERVAL ? MONTH)
+                ORDER BY t.date DESC;
+
+SELECT * FROM TCA_cashmetrics_Users WHERE id_user_pk = ?
+

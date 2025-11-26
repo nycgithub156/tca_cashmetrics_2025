@@ -111,7 +111,7 @@ h1 {
 }
 
 .account-card.default .account-name::after {
-    content: " (Padrão)";
+    content: " (Default)";
     font-weight: 500;
     font-size: 0.9rem;
     color: #555;

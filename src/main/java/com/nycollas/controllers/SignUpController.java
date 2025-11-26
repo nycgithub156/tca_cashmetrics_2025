@@ -24,6 +24,7 @@ public class SignUpController {
 
         if (userDAO.emailExists(email)) {
             System.out.println("This email already exists!!!");
+            ctx.redirect("/");
             return;
         }
 

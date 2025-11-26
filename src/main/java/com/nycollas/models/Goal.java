@@ -16,6 +16,18 @@ public class Goal {
     private int accountId;
     private int userId;
 
+    public Goal(int id, String description, float targetValue, float currentValue, LocalDate dueDate, GoalStatus status, LocalDate createdAt, int accountId, int userId) {
+        this.id = id;
+        this.description = description;
+        this.targetValue = targetValue;
+        this.currentValue = currentValue;
+        this.dueDate = dueDate;
+        this.status = status;
+        this.createdAt = createdAt;
+        this.accountId = accountId;
+        this.userId = userId;
+    }
+
     public Goal(String description, float targetValue, LocalDate dueDate, int accountId, int userId) {
         this.description = description;
         this.targetValue = targetValue;

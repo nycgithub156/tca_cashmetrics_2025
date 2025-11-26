@@ -21,7 +21,7 @@ public class UserDAOImpl implements UserDAO {
     public void createUser(User user) {
         String sql = "INSERT INTO TCA_cashmetrics_Users (name, email, password) VALUES (?, ?, ?)";
         
-        try(PreparedStatement pstm = connection.prepareStatement(sql);) {
+        try(PreparedStatement pstm = connection.prepareStatement(sql)) {
 
             pstm.setString(1, user.getName());
             pstm.setString(2, user.getEmail());
@@ -37,9 +37,9 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public boolean emailExists(String email) {
-        try {
-            String sql = "SELECT COUNT(*) FROM TCA_cashmetrics_Users WHERE email = ?";
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        String sql = "SELECT COUNT(*) FROM TCA_cashmetrics_Users WHERE email = ?";
+        
+        try (PreparedStatement pstm = connection.prepareStatement(sql)) {
             pstm.setString(1, email);
 
             var rs = pstm.executeQuery();
@@ -59,9 +59,8 @@ public class UserDAOImpl implements UserDAO {
     public User findUserByEmail(String email) {
         User user = null;
 
-        try {
-            String sql = "SELECT id_user_pk, name, email, password FROM TCA_cashmetrics_Users WHERE email = ?";
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        String sql = "SELECT id_user_pk, name, email, password FROM TCA_cashmetrics_Users WHERE email = ?";
+        try (PreparedStatement pstm = connection.prepareStatement(sql)){
             pstm.setString(1, email);
 
             var rs = pstm.executeQuery();
@@ -85,9 +84,9 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public User findUserById(int id) {
-        try {
-            String sql = "SELECT * FROM TCA_cashmetrics_Users WHERE id_user_pk = ?";
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        String sql = "SELECT * FROM TCA_cashmetrics_Users WHERE id_user_pk = ?";
+        
+        try (PreparedStatement pstm = connection.prepareStatement(sql)){
             pstm.setInt(1, id);
             ResultSet rs = pstm.executeQuery();
 
@@ -106,9 +105,9 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public void updateUser(User user) {
-        try {
-            String sql = "UPDATE TCA_cashmetrics_Users SET name = ?, email = ?, password = ? WHERE id_user_pk = ?";
-            PreparedStatement pstm = connection.prepareStatement(sql);
+        String sql = "UPDATE TCA_cashmetrics_Users SET name = ?, email = ?, password = ? WHERE id_user_pk = ?";
+        
+        try (PreparedStatement pstm = connection.prepareStatement(sql)){
 
             pstm.setString(1, user.getName());
             pstm.setString(2, user.getEmail());

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
     <nav>
         <h2><i class="fa-solid fa-chart-line"></i> CashMetrics</h2>
@@ -22,5 +24,44 @@
             <a href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Exit</a>
         </div>
     </nav>
+
+    <main class="container">
+        <h1>Distribution by category</h1>
+
+        <form method="post" action="/reports/select" class="period-form">
+            <input type="hidden" name="accountId" value="${accountId}">
+            <label for="months">Period</label>
+            <select id="months" name="months">
+                <option value="0" <#if months==0>selected</#if>>All transactions</option>
+                <option value="1" <#if months==1>selected</#if>>Last 1 month</option>
+                <option value="3" <#if months==3>selected</#if>>Last 3 months</option>
+                <option value="6" <#if months==6>selected</#if>>Last 6 months</option>
+                <option value="12" <#if months==12>selected</#if>>Last 12 months</option>
+            </select>
+            <button type="submit">Apply</button>
+        </form>
+
+        <section class="table-wrap">
+            <table class="table-default">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Total spent</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <#list distribution as d>
+                        <tr>
+                            <td>${d.category}</td>
+                            <td>R$ ${d.total_spent?string["#,##0.00"]}</td>
+                            <td>${d.percentage}%</td>
+                        </tr>
+                    </#list>
+                </tbody>
+            </table>
+        </section>
+    </main>
 </body>
+
 </html>

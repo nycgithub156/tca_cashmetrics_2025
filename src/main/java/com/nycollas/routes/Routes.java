@@ -50,6 +50,7 @@ public class Routes {
         app.post("/categories/create", profileController.createCategory);
 
         app.get("/reports", reportsController.get);
+        app.post("/reports/select", reportsController.periodSelect);
 
         app.get("/planning", planningController.get);
         app.post("/planning/goals/create", planningController.goalForm);
